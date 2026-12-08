@@ -1,0 +1,390 @@
+/* =========================
+   MAIN PAGE
+========================= */
+
+body {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+
+  background-image: url("images/room-right.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+/* =========================
+   ROWS
+========================= */
+
+.row {
+  display: flex;
+  width: 100%;
+  height: 33.333333%;
+}
+
+/* BOXES */
+
+.box {
+  display: flex;
+  width: 33.333333%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =========================
+   MAIN IMAGES
+========================= */
+
+.clickable {
+  filter: brightness(45%);
+  height: 95%;
+  width: 95%;
+}
+
+.clickable:hover {
+  cursor: pointer;
+  filter: brightness(30%);
+  transform: scale(1.05);
+}
+
+.clickable:active {
+  transform: scale(0.98);
+  filter: brightness(50%);
+}
+
+/* BANNER */
+
+.banner {
+  filter: brightness(45%);
+  margin-top: 22vh;
+  margin-left: 15px;
+  max-height: 75%;
+  max-width: 75%;
+}
+
+.banner:hover {
+  cursor: pointer;
+  filter: brightness(30%);
+  transform: scale(1.05);
+}
+
+.banner:active {
+  transform: scale(0.98);
+  filter: brightness(50%);
+}
+
+/* TRASH */
+
+.trash {
+  filter: brightness(25%);
+  max-width: 95%;
+  max-height: 95%;
+}
+
+.trash:hover {
+  cursor: pointer;
+  filter: brightness(30%);
+  transform: scale(1.05);
+}
+
+.trash:active {
+  transform: scale(0.98);
+  filter: brightness(50%);
+}
+
+/* CHIP */
+
+.chip {
+  filter: brightness(30%);
+  height: 35%;
+  width: 35%;
+}
+
+.chip:hover {
+  cursor: pointer;
+  filter: brightness(30%);
+  transform: scale(1.05);
+}
+
+.chip:active {
+  transform: scale(0.98);
+  filter: brightness(50%);
+}
+
+/* =========================
+   HIDDEN ELEMENTS
+========================= */
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================
+   RANDOM COLORS
+========================= */
+
+.red {
+  background-color: red;
+}
+
+.blue {
+  background-color: blue;
+}
+
+.yellow {
+  background-color: yellow;
+}
+
+.green {
+  background-color: lime;
+}
+
+.purple {
+  background-color: purple;
+}
+
+.grey {
+  background-color: #374151;
+}
+
+/* =========================
+   MODAL HEADING
+========================= */
+
+.modal-heading {
+  font-family: "Stencil Std", fantasy;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 2em;
+  text-align: center;
+  color: #8b0000;
+}
+
+/* =========================
+   MODAL IMAGES
+========================= */
+
+.modal-img {
+  max-height: 75%;
+  max-width: 75%;
+}
+
+.modal-image {
+  width: 80%;
+  height: 80%;
+  background-color: transparent;
+}
+
+/* =========================
+   MODALS
+========================= */
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  background-color: #1c1c1c;
+}
+
+/* =========================
+   MODAL BODY
+========================= */
+
+.modal-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 70%;
+  height: 70%;
+  background-color: black;
+  margin: auto;
+}
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+
+.close {
+  color: #aaaaaa;
+  position: fixed;
+  top: 1%;
+  right: 1%;
+  font-size: 100px;
+  font-weight: bold;
+  z-index: 20;
+}
+
+.close:hover,
+.close:focus {
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* =========================
+   ERIC MODAL
+========================= */
+
+.scary-modal-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 70%;
+  height: 70%;
+  background-color: black;
+  margin: auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* ERIC IMAGE */
+
+.eric-modal-img {
+  width: 250px;
+  max-width: 80%;
+  max-height: 45%;
+  height: auto;
+  object-fit: contain;
+  margin: 15px auto;
+
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-drag: none;
+
+  transition: transform 0.15s ease;
+}
+
+/* =========================
+   ERIC PUNCH ANIMATION
+========================= */
+
+.eric-modal-img.punched {
+  animation: punch 0.2s ease;
+}
+
+@keyframes punch {
+  0% {
+    rotate: 0deg;
+  }
+
+  25% {
+    rotate: -8deg;
+  }
+
+  50% {
+    rotate: 8deg;
+  }
+
+  75% {
+    rotate: -5deg;
+  }
+
+  100% {
+    rotate: 0deg;
+  }
+}
+
+/* =========================
+   CHIP MODAL BACKGROUND
+========================= */
+
+.chip-modal {
+  background-image: url("images/chips.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+/* =========================
+   CHIP MODAL BODY
+========================= */
+
+.chip-modal-body {
+  display: block;
+  width: 70%;
+  height: 70%;
+  background-color: rgba(0, 0, 0, 0.75);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* CHIP INPUT */
+
+#chipInput {
+  padding: 12px;
+  font-size: 20px;
+  width: 60%;
+  display: block;
+  margin: 20px auto;
+}
+
+/* CHIP BUTTON */
+
+.chip-modal-body button {
+  display: block;
+  margin: auto;
+  padding: 10px 25px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* CHIP MESSAGE */
+
+#chipMessage {
+  color: white;
+  text-align: center;
+  font-size: 24px;
+}
+
+/* =========================
+   LOCK AND UNLOCK IMAGES
+========================= */
+
+.locked {
+  filter: brightness(15%);
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.unlocked {
+  filter: brightness(45%);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 600px) {
+  .modal-body,
+  .scary-modal-body,
+  .chip-modal-body {
+    width: 90%;
+    height: 75%;
+  }
+
+  .modal-heading {
+    font-size: 1.4em;
+  }
+
+  .eric-modal-img {
+    width: 190px;
+  }
+
+  .close {
+    font-size: 65px;
+  }
+
+  #chipInput {
+    width: 85%;
+  }
+}

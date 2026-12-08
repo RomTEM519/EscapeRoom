@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>X Formation</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- TOP ROW -->
+    <div class="row">
+      <div class="box">
+        <img
+          id="bannerImage"
+          src="images/banner.png"
+          class="banner hidden locked"
+          onclick="showModal2()"
+        />
+      </div>
+      <div class="box"></div>
+      <div class="box"></div>
+    </div>
+
+    <!-- MIDDLE ROW -->
+    <div class="row">
+      <div class="box"></div>
+      <div class="box">
+        <img
+          id="scaryImage"
+          src="images/sinister-eric.png"
+          class="clickable"
+          onclick="showModal()"
+        />
+      </div>
+      <div class="box"></div>
+    </div>
+
+    <!-- BOTTOM ROW -->
+    <div class="row">
+      <div class="box">
+        <img
+          id="trashImage"
+          src="images/trash.png"
+          class="trash hidden locked"
+          onclick="showModal3()"
+        />
+      </div>
+      <div class="box"></div>
+      <div class="box">
+        <img
+          id="chipImage"
+          src="images/ew-chip.png"
+          class="chip hidden locked"
+          onclick="showModal4()"
+        />
+      </div>
+    </div>
+
+    <!-- SCARY ERIC MODAL -->
+    <div class="modal" id="myModal">
+      <span class="close" onclick="hideModal()">&times;</span>
+
+      <div class="modal-body scary-modal-body">
+        <h1 class="modal-heading">
+          This is why food isn't allowed in the lab...
+        </h1>
+
+        <!-- CLICK ERIC DIRECTLY -->
+        <img
+          src="images/sinister-eric.png"
+          class="modal-img eric-modal-img"
+          onclick="clickEricImage()"
+          draggable="false"
+        />
+      </div>
+    </div>
+
+    <!-- BANNER MODAL -->
+    <div class="modal" id="myModal2">
+      <span class="close" onclick="hideModal2()">&times;</span>
+
+      <div class="modal-body">
+        <img src="images/inside-banner.png" class="modal-img" />
+      </div>
+    </div>
+
+    <!-- TRASH MODAL -->
+    <div class="modal" id="myModal3">
+      <span class="close" onclick="hideModal3()">&times;</span>
+
+      <div class="modal-body">
+        <img src="images/inside-trash.png" class="modal-img" />
+      </div>
+    </div>
+
+    <!-- CHIP MODAL -->
+    <div class="modal chip-modal" id="myModal4">
+      <span class="close" onclick="hideModal4()">&times;</span>
+
+      <div class="modal-body chip-modal-body">
+        <h1 class="modal-heading">eman ym lleps</h1>
+
+        <input type="text" id="chipInput" placeholder="Enter your answer..." />
+
+        <button onclick="checkChip()">Submit</button>
+
+        <p id="chipMessage"></p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="timer.js"></script>
+  </body>
+</html>

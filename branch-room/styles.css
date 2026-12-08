@@ -1,0 +1,63 @@
+body {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+
+  background-image: url("images/pathway.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.left-column,
+.middle-column,
+.right-column {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.middle-column {
+  align-items: flex-end;
+}
+
+/* Heading */
+h1 {
+  font-family: Stencil Std, fantasy;
+  font-weight: 400;
+  font-size: 2em;
+  text-align: center;
+  justify-content: center;
+  align-self: flex-end;
+  margin-bottom: 30px;
+  color: #8b0000;
+}
+
+/* Arrow images */
+.left-column img,
+.right-column img {
+  width: 100px;
+  height: auto;
+  object-fit: contain;
+}
+.clickable {
+  filter: brightness(25%);
+  max-height: 100%;
+  max-width: 100%;
+}
+.clickable:hover {
+  cursor: pointer;
+  filter: brightness(45%);
+  transform: scale(1.1);
+}
+.clickable:active {
+  transform: scale(0.98);
+  filter: brightness(35%);
+}
