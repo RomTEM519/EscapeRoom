@@ -1,0 +1,342 @@
+/* DISABLE TEXT HIGHLIGHTING WHEN CLICKING AND DRAGGING */
+
+* {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  display: block;
+
+  background-image: url("images/corridor.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+h1 {
+  font-family: Stencil Std, fantasy;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 3em;
+  text-align: center;
+  color: #8b0000;
+}
+
+.col {
+  height: 25%;
+  width: 100%;
+  display: flex;
+}
+
+.box {
+  height: 100%;
+  width: 25%;
+}
+
+.s-box {
+  height: 100%;
+  width: 15%;
+}
+
+.l-box {
+  height: 100%;
+  width: 70%;
+}
+
+.half {
+  height: 100%;
+  width: 50%;
+}
+
+.clickable2 {
+  filter: brightness(65%);
+  position: relative;
+  top: 225%;
+  left: 285%;
+  height: 150%;
+  width: 150%;
+}
+
+.clickable2:active {
+  transform: scale(1.55);
+  filter: brightness(85%);
+}
+
+.clickable {
+  filter: brightness(25%);
+  opacity: 0%;
+  max-height: 25%;
+  max-width: 35%;
+  cursor: pointer;
+}
+
+/* FOOD LOCKED UNTIL FLASHLIGHT */
+
+.food-locked {
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+body.flashlight-on .food-locked {
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* FOOD APPEARS INSIDE FLASHLIGHT */
+
+body.flashlight-on .food-locked.in-light {
+  opacity: 100%;
+  filter: brightness(75%);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.clickable:hover {
+  cursor: pointer;
+  opacity: 100%;
+  filter: brightness(30%);
+  transform: scale(1.05);
+}
+
+.clickable:active {
+  transform: scale(0.98);
+  filter: brightness(30%);
+}
+
+.clickable3 {
+  filter: brightness(25%);
+  max-height: 100%;
+  max-width: 100%;
+}
+
+.clickable3:hover {
+  cursor: pointer;
+  filter: brightness(45%);
+  transform: scale(1.1);
+}
+
+.clickable3:active {
+  transform: scale(0.98);
+  filter: brightness(35%);
+}
+
+.scare {
+  filter: brightness(10%);
+  max-height: 55%;
+  max-width: 55%;
+}
+
+.scare:hover {
+  cursor: pointer;
+  filter: brightness(75%);
+  transform: scale(1.5);
+}
+
+/* ================================= */
+/* REVEALED LETTERS */
+/* ================================= */
+
+.revealed {
+  max-height: 25%;
+  max-width: 35%;
+  padding: 15px;
+  box-sizing: content-box;
+  border-radius: 50%;
+
+  /* RESTORED WHITE CIRCLE GLOW */
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.7) 40%,
+    rgba(255, 255, 255, 0.2) 70%,
+    transparent 100%
+  );
+
+  /* No artificial image glow */
+  filter: none;
+  box-shadow: none;
+
+  opacity: 100%;
+  pointer-events: none;
+}
+
+.locked {
+  pointer-events: none;
+  filter: brightness(10%);
+  cursor: not-allowed;
+}
+
+.unlocked {
+  pointer-events: auto;
+  filter: brightness(50%);
+  cursor: pointer;
+}
+
+/* ================================= */
+/* CENTERING */
+/* ================================= */
+
+.center-content,
+.box,
+.s-box,
+.l-box,
+.col,
+.half,
+.modal,
+.modal-body {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+/* ================================= */
+/* COLORS */
+/* ================================= */
+
+.red {
+  background-color: red;
+}
+
+.blue {
+  background-color: rgb(25, 0, 255);
+}
+
+.green {
+  background-color: rgb(43, 247, 43);
+}
+
+.yellow {
+  background-color: yellow;
+}
+
+.orange {
+  background-color: orange;
+}
+
+.purple {
+  background-color: rgb(145, 0, 145);
+}
+
+.pink {
+  background-color: rgb(255, 203, 212);
+}
+
+/* ================================= */
+/* MODAL CLASSES */
+/* ================================= */
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  background-color: #1c1c1c;
+  opacity: 100;
+}
+
+/* DON'T COVER THE ENTIRE SCREEN */
+
+.modal-body {
+  display: block;
+  width: 70%;
+  height: 70%;
+  background-color: black;
+  opacity: 1;
+  margin: 0;
+}
+
+/* CLOSE BUTTON */
+
+.close {
+  color: #aaaaaa;
+  position: fixed;
+  top: 1%;
+  right: 1%;
+  font-size: 100px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#wordInput {
+  padding: 12px;
+  font-size: 20px;
+  width: 60%;
+  display: block;
+  margin: 20px auto;
+}
+
+.modal-body button {
+  display: block;
+  margin: auto;
+  padding: 10px 25px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#wordMessage {
+  color: white;
+  text-align: center;
+  font-size: 24px;
+}
+
+/* ================================= */
+/* FLASHLIGHT EFFECT */
+/* ================================= */
+
+#flashlight {
+  display: none;
+}
+
+/* FLASHLIGHT ACTIVATES AFTER OBTAINING IT */
+
+body.flashlight-on #flashlight {
+  display: block;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+
+  z-index: 5;
+
+  background: radial-gradient(
+    circle 75px at var(--x, -1000px) var(--y, -1000px),
+    transparent 0%,
+    rgba(0, 0, 0, 0.15) 45%,
+    rgba(0, 0, 0, 0.65) 75%,
+    rgba(0, 0, 0, 0.92) 100%
+  );
+}
+
+/* FLASHLIGHT IMAGE IN HINT MODAL */
+
+.flashlight-hint {
+  display: block;
+  max-width: 35%;
+  max-height: 35%;
+  object-fit: contain;
+  margin: 20px auto;
+}
