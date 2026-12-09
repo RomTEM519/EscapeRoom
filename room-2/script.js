@@ -126,7 +126,7 @@ function checkWord() {
 
     setTimeout(function () {
       window.location.href = window.SmartPassTimer.withTime(
-        "https://4t5szl.csb.app/"
+        "https://romtem519.github.io/EscapeRoom/branch-room/"
       );
     }, 1000);
 

@@ -19,6 +19,6 @@ function goLeft() {
 
 function goRight() {
   window.location.href = window.SmartPassTimer.withTime(
-    "https://qvhgfk.csb.app/"
+    "https://romtem519.github.io/EscapeRoom/room-3-right/"
   );
 }
