@@ -12,13 +12,9 @@ document.addEventListener("click", function () {
   });
 }, true);
 function goLeft() {
-  window.location.href = window.SmartPassTimer.withTime(
-    "https://tri1606.github.io/Escape-room-3/"
-  );
+  SmartPassMusic.navigate(window.SmartPassTimer.withTime("https://tri1606.github.io/Escape-room-3/"))
 }
 
 function goRight() {
-  window.location.href = window.SmartPassTimer.withTime(
-    "https://romtem519.github.io/EscapeRoom/room-3-right/"
-  );
+  SmartPassMusic.navigate(window.SmartPassTimer.withTime("https://romtem519.github.io/EscapeRoom/room-3-right/"))
 }
