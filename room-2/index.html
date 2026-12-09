@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -24,21 +25,13 @@
     <!-- FIRST ROW -->
     <div class="col">
       <div class="box">
-        <img
-          src="images/doritos.png"
-          class="clickable food-locked"
-          id="t"
-          onclick="wordReveal(this)"
-        />
+        <img src="images/doritos.png" class="clickable food-locked"
+          id="t" onclick="wordReveal(this)" />
       </div>
       <div class="box"></div>
       <div class="box">
-        <img
-          src="images/doritos.png"
-          class="clickable food-locked"
-          id="c"
-          onclick="wordReveal(this)"
-        />
+        <img src="images/doritos.png" class="clickable food-locked"
+          id="c" onclick="wordReveal(this)" />
       </div>
       <div class="box"></div>
     </div>
@@ -46,65 +39,37 @@
     <!-- SECOND ROW -->
     <div class="col">
       <div class="box">
-        <img
-          src="images/doritos.png"
-          class="clickable food-locked"
-          id="r"
-          onclick="wordReveal(this)"
-        />
+        <img src="images/doritos.png" class="clickable food-locked"
+          id="r" onclick="wordReveal(this)" />
       </div>
       <div class="box">
-        <img
-          src="images/granola-bar.png"
-          class="clickable food-locked"
-          id="o"
-          onclick="wordReveal(this)"
-        />
+        <img src="images/granola-bar.png" class="clickable food-locked"
+          id="o" onclick="wordReveal(this)" />
       </div>
       <div class="box">
-        <img
-          src="images/doritos.png"
-          class="clickable food-locked"
-          id="e"
-          onclick="wordReveal(this)"
-        />
+        <img src="images/doritos.png" class="clickable food-locked"
+          id="e" onclick="wordReveal(this)" />
       </div>
       <div class="box">
-        <img
-          src="images/skinny-pop.png"
-          class="clickable food-locked"
-          id="m"
-          onclick="wordReveal(this)"
-        />
+        <img src="images/skinny-pop.png" class="clickable food-locked"
+          id="m" onclick="wordReveal(this)" />
       </div>
     </div>
 
     <!-- THIRD ROW -->
     <div class="col">
       <div class="box">
-        <img
-          src="images/skinny-pop.png"
-          class="clickable food-locked"
-          id="p"
-          onclick="wordReveal(this)"
-        />
+        <img src="images/skinny-pop.png" class="clickable food-locked"
+          id="p" onclick="wordReveal(this)" />
       </div>
       <div class="box"></div>
       <div class="box">
-        <img
-          src="images/granola-bar.png"
-          class="clickable food-locked"
-          id="u"
-          onclick="wordReveal(this)"
-        />
+        <img src="images/granola-bar.png" class="clickable food-locked"
+          id="u" onclick="wordReveal(this)" />
       </div>
       <div class="box">
-        <img
-          src="images/trash.png"
-          class="clickable3 locked"
-          id="trash"
-          onclick="showModal1()"
-        />
+        <img src="images/trash.png" class="clickable3 locked"
+          id="trash" onclick="showModal1()" />
       </div>
     </div>
 
@@ -131,7 +96,6 @@
         />
 
         <button onclick="checkWord()">Submit</button>
-
         <p id="wordMessage"></p>
       </div>
     </div>
@@ -159,7 +123,6 @@
           rows and columns to find the rest)
         </h1>
 
-        <!-- FLASHLIGHT IMAGE -->
         <img
           src="images/flashlight.png"
           class="flashlight-hint"
@@ -168,6 +131,15 @@
       </div>
     </div>
 
+    <!-- AUDIO FILES -->
+    <audio id="noFoodVoice" preload="auto">
+  <source src="./sound/no-food1.m4a" type="audio/mp4">
+</audio>
+
+<audio id="lightsOutVoice" preload="auto">
+  <source src="./sound/lights-out.m4a" type="audio/mp4">
+</audio>
+    <!-- JAVASCRIPT -->
     <script src="script.js"></script>
     <script src="timer.js"></script>
   </body>

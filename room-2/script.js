@@ -1,3 +1,64 @@
+
+// ==========================================
+// AUDIO SETUP
+// ==========================================
+
+const clickSound = new Audio("./sound/click.wav");
+
+const noFoodSound = document.getElementById("noFoodVoice");
+const lightsOutSound = document.getElementById("lightsOutVoice");
+
+// Preload audio
+clickSound.preload = "auto";
+
+// ==========================================
+// AUDIO DIAGNOSTICS
+// ==========================================
+
+function monitorAudio(audio, name) {
+  audio.addEventListener("error", function () {
+    console.error(name + " AUDIO FAILED:", {
+      src: audio.currentSrc,
+      code: audio.error?.code,
+      message: audio.error?.message
+    });
+  });
+
+  audio.addEventListener("canplay", function () {
+    console.log(name + " audio is ready!");
+  });
+}
+
+monitorAudio(noFoodSound, "NO FOOD");
+monitorAudio(lightsOutSound, "LIGHTS OUT");
+
+// ==========================================
+// AUDIO PLAYBACK
+// ==========================================
+
+function playVoiceLine(audio) {
+  audio.pause();
+  audio.currentTime = 0;
+
+  audio.play().catch(function (error) {
+    console.error("VOICE AUDIO ERROR:", error);
+  });
+}
+
+// Global click sound
+document.addEventListener("click", function () {
+  clickSound.pause();
+  clickSound.currentTime = 0;
+
+  clickSound.play().catch(function (error) {
+    console.error("CLICK AUDIO ERROR:", error);
+  });
+});
+
+// ==========================================
+// MODALS
+// ==========================================
+
 function showModal1() {
   document.getElementById("myModal").style.display = "flex";
 }
@@ -8,22 +69,21 @@ function hideModal1() {
 
 function showModal2() {
   document.getElementById("myModal2").style.display = "flex";
+
+  playVoiceLine(noFoodSound);
 }
 
 function hideModal2() {
   document.getElementById("myModal2").style.display = "none";
 }
 
-function wordReveal(img) {
-  // Prevent revealing food before obtaining flashlight
-  if (!document.body.classList.contains("flashlight-on")) {
-    return;
-  }
+// ==========================================
+// FOOD LETTER REVEAL
+// ==========================================
 
-  // Prevent clicking food outside the flashlight
-  if (!img.classList.contains("in-light")) {
-    return;
-  }
+function wordReveal(img) {
+  if (!document.body.classList.contains("flashlight-on")) return;
+  if (!img.classList.contains("in-light")) return;
 
   let letter = img.id;
 
@@ -36,20 +96,16 @@ function wordReveal(img) {
 
   img.onclick = null;
 
-  // Count how many letters have been revealed
   let revealedLetters = document.querySelectorAll(".revealed").length;
 
-  // Unlock trash and turn lights back on
   if (revealedLetters === 8) {
     let trash = document.getElementById("trash");
 
     trash.classList.remove("locked");
     trash.classList.add("unlocked");
 
-    // Remove flashlight darkness
     document.body.classList.remove("flashlight-on");
 
-    // Remove temporary food lighting
     document.querySelectorAll(".in-light").forEach(function (food) {
       food.classList.remove("in-light");
     });
@@ -57,6 +113,10 @@ function wordReveal(img) {
     console.log("All food found! Lights are back on!");
   }
 }
+
+// ==========================================
+// PASSWORD CHECK
+// ==========================================
 
 function checkWord() {
   let word = document.getElementById("wordInput").value;
@@ -69,23 +129,24 @@ function checkWord() {
         "https://4t5szl.csb.app/"
       );
     }, 1000);
+
   } else {
-    document.getElementById("wordMessage").innerHTML = "Incorrect! Try again.";
+    document.getElementById("wordMessage").innerHTML =
+      "Incorrect! Try again.";
   }
 }
 
-// =================================
-// HINT MODAL AND FLASHLIGHT
-// =================================
+// ==========================================
+// FLASHLIGHT / HINT
+// ==========================================
 
 function showHint() {
-  // Close scary modal
   hideModal2();
 
-  // Activate flashlight
   document.body.classList.add("flashlight-on");
 
-  // Show hint modal
+  playVoiceLine(lightsOutSound);
+
   document.getElementById("hintModal").style.display = "flex";
 }
 
@@ -93,35 +154,38 @@ function hideHint() {
   document.getElementById("hintModal").style.display = "none";
 }
 
-// =================================
+// ==========================================
 // FLASHLIGHT MOUSE MOVEMENT
-// =================================
+// ==========================================
 
 document.addEventListener("mousemove", function (e) {
-  if (!document.body.classList.contains("flashlight-on")) {
-    return;
-  }
+  if (!document.body.classList.contains("flashlight-on")) return;
 
   const flashlight = document.getElementById("flashlight");
 
-  // Move flashlight beam
   flashlight.style.setProperty("--x", e.clientX + "px");
   flashlight.style.setProperty("--y", e.clientY + "px");
 
-  // Check food inside flashlight beam
   const foods = document.querySelectorAll(".food-locked");
 
   foods.forEach(function (food) {
     const rect = food.getBoundingClientRect();
 
-    const closestX = Math.max(rect.left, Math.min(e.clientX, rect.right));
-    const closestY = Math.max(rect.top, Math.min(e.clientY, rect.bottom));
-
-    const distance = Math.sqrt(
-      Math.pow(e.clientX - closestX, 2) + Math.pow(e.clientY - closestY, 2)
+    const closestX = Math.max(
+      rect.left,
+      Math.min(e.clientX, rect.right)
     );
 
-    // Smaller 75px flashlight detection radius
+    const closestY = Math.max(
+      rect.top,
+      Math.min(e.clientY, rect.bottom)
+    );
+
+    const distance = Math.sqrt(
+      Math.pow(e.clientX - closestX, 2) +
+      Math.pow(e.clientY - closestY, 2)
+    );
+
     if (distance <= 75) {
       food.classList.add("in-light");
     } else {
@@ -130,18 +194,13 @@ document.addEventListener("mousemove", function (e) {
   });
 });
 
-// =================================
-// FLASHLIGHT SUPPORT FOR TOUCHSCREENS
-// =================================
+// ==========================================
+// FLASHLIGHT TOUCH MOVEMENT
+// ==========================================
 
 document.addEventListener("touchmove", function (e) {
-  if (!document.body.classList.contains("flashlight-on")) {
-    return;
-  }
-
-  if (e.touches.length === 0) {
-    return;
-  }
+  if (!document.body.classList.contains("flashlight-on")) return;
+  if (e.touches.length === 0) return;
 
   const touch = e.touches[0];
 
@@ -155,12 +214,19 @@ document.addEventListener("touchmove", function (e) {
   foods.forEach(function (food) {
     const rect = food.getBoundingClientRect();
 
-    const closestX = Math.max(rect.left, Math.min(touch.clientX, rect.right));
-    const closestY = Math.max(rect.top, Math.min(touch.clientY, rect.bottom));
+    const closestX = Math.max(
+      rect.left,
+      Math.min(touch.clientX, rect.right)
+    );
+
+    const closestY = Math.max(
+      rect.top,
+      Math.min(touch.clientY, rect.bottom)
+    );
 
     const distance = Math.sqrt(
       Math.pow(touch.clientX - closestX, 2) +
-        Math.pow(touch.clientY - closestY, 2)
+      Math.pow(touch.clientY - closestY, 2)
     );
 
     if (distance <= 75) {
@@ -168,13 +234,5 @@ document.addEventListener("touchmove", function (e) {
     } else {
       food.classList.remove("in-light");
     }
-  });
-});
-const clickSound = new Audio("sound/click.wav");
-
-document.addEventListener("click", function () {
-  clickSound.currentTime = 0;
-  clickSound.play().catch(function (error) {
-    console.log("Click sound could not play:", error);
   });
 });
