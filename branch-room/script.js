@@ -13,12 +13,12 @@ document.addEventListener("click", function () {
 }, true);
 function goLeft() {
   window.location.href = window.SmartPassTimer.withTime(
-    "https://y3jhs3.csb.app/"
+    "https://tri1606.github.com/escape-room-3/"
   );
 }
 
 function goRight() {
   window.location.href = window.SmartPassTimer.withTime(
-    "https://qvhgfk.csb.app/"
+    "https://romtem519.github.io/EscapeRoom/room-3-right/"
   );
 }
