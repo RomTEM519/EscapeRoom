@@ -1,3 +1,16 @@
+
+var clickSound = new Audio("./sound/click.wav");
+
+clickSound.preload = "auto";
+
+document.addEventListener("click", function () {
+  clickSound.pause();
+  clickSound.currentTime = 0;
+
+  clickSound.play().catch(function (error) {
+    console.log("Click audio error:", error);
+  });
+}, true);
 function goLeft() {
   window.location.href = window.SmartPassTimer.withTime(
     "https://y3jhs3.csb.app/"

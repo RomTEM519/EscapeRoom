@@ -2,9 +2,9 @@
 // AUDIO
 // =========================
 
-var clickSound = new Audio("sounds/click.wav");
-var noFoodSound = new Audio("sounds/no-food2.wav");
-var reverseSound = new Audio("sounds/reverse-line.wav");
+var clickSound = new Audio("./sound/click.wav");
+var noFoodSound = new Audio("./sound/no-food2.wav");
+var reverseSound = new Audio("./sound/reverse-line.wav");
 
 // Preload audio
 clickSound.preload = "auto";
@@ -26,14 +26,10 @@ function stopSound(sound) {
   sound.currentTime = 0;
 }
 
-// Play click sound on every click
-document.addEventListener(
-  "click",
-  function () {
-    playSound(clickSound);
-  },
-  true
-);
+// Global click sound
+document.addEventListener("click", function () {
+  playSound(clickSound);
+}, true);
 
 // =========================
 // ERIC CLICK COUNTER
