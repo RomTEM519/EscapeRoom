@@ -13,7 +13,7 @@ document.addEventListener("click", function () {
 }, true);
 function goLeft() {
   window.location.href = window.SmartPassTimer.withTime(
-    "https://tri1606.github.com/escape-room-3/"
+    "https://tri1606.github.io/Escape-room-3/"
   );
 }
 
