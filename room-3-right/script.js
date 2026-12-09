@@ -190,7 +190,7 @@ function clickEricImage() {
     eric.style.display = "none";
 
     // Redirect to the next page
-    SmartPassMusic.navigate(window.SmartPassTimer.withTime("https://83kyvt.csb.app/")) // put desmonds link
+    SmartPassMusic.navigate(window.SmartPassTimer.withTime("https://desmondsparks-cmd.github.io/escapeRoom/")) // put desmonds link
   }
 }
 
