@@ -3,7 +3,7 @@
 // =========================
 
 var clickSound = new Audio("./sound/click.wav");
-var noFoodSound = new Audio("./sound/no-food2.wav");
+var noFoodSound = new Audio("./sound/no-food2.m4a");
 var reverseSound = new Audio("./sound/reverse-line.wav");
 
 // Preload audio
