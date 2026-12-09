@@ -125,9 +125,7 @@ function checkWord() {
     document.getElementById("wordMessage").innerHTML = "Correct!";
 
     setTimeout(function () {
-      window.location.href = window.SmartPassTimer.withTime(
-        "https://romtem519.github.io/EscapeRoom/branch-room/"
-      );
+      SmartPassMusic.navigate(window.SmartPassTimer.withTime("https://romtem519.github.io/EscapeRoom/branch-room/"))
     }, 1000);
 
   } else {
