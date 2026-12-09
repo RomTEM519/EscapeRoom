@@ -170,3 +170,11 @@ document.addEventListener("touchmove", function (e) {
     }
   });
 });
+const clickSound = new Audio("sound/click.wav");
+
+document.addEventListener("click", function () {
+  clickSound.currentTime = 0;
+  clickSound.play().catch(function (error) {
+    console.log("Click sound could not play:", error);
+  });
+});
